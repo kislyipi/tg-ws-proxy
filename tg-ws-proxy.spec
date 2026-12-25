@@ -12,6 +12,8 @@ BuildArch: noarch
 Source0: %name-%version.tar
 Source1: %name.desktop
 
+Patch: %name-alt-disable-updates.patch
+
 BuildRequires(pre): rpm-build-pyproject
 BuildRequires: python3-module-hatchling
 BuildRequires: ImageMagick
@@ -21,6 +23,7 @@ BuildRequires: ImageMagick
 
 %prep
 %setup
+%patch -p1
 
 %build
 %pyproject_build
@@ -30,6 +33,7 @@ BuildRequires: ImageMagick
 magick icon.ico[0] %name.png
 install -Dm644 %name.png %buildroot%_iconsdir/hicolor/256x256/apps/%name.png
 install -Dm644 %SOURCE1 %buildroot%_desktopdir/%name.desktop
+touch %buildroot%python3_sitelibdir/utils/.externally_managed
 rm -f %buildroot%python3_sitelibdir/__pycache__/{windows,macos}.* 
 rm -f %buildroot%_bindir/%name-tray-{win,macos}
 rm -f %buildroot%python3_sitelibdir/{windows,macos}.py

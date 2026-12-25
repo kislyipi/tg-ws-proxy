@@ -1,0 +1,22 @@
+diff --git a/utils/tray_common.py b/utils/tray_common.py
+index 613df49..3934cae 100644
+--- a/utils/tray_common.py
++++ b/utils/tray_common.py
+@@ -99,6 +99,7 @@ def _app_dir() -> Path:
+ LOG_FILE = APP_DIR / "proxy.log"
+ FIRST_RUN_MARKER = APP_DIR / ".first_run_done_mtproto"
+ IPV6_WARN_MARKER = APP_DIR / ".ipv6_warned"
++EXTERNALLY_MANAGED_MARKER = Path(__file__).resolve().parent / ".externally_managed"
+ 
+ DEFAULT_CONFIG: Dict[str, Any] = default_tray_config()
+ 
+@@ -520,6 +521,9 @@ def check_update_async(
+     if not cfg.get("check_updates", True):
+         return
+ 
++    if EXTERNALLY_MANAGED_MARKER.exists():
++        return
++
+     def _work() -> None:
+         time.sleep(1.5)
+         if is_exiting():

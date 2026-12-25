@@ -1,2 +1,3 @@
 tar: v@version@:.
 copy: tg-ws-proxy.desktop
+copy: tg-ws-proxy-alt-disable-updates.patch
