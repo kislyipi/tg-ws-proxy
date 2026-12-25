@@ -1,3 +1,5 @@
+%def_with check
+
 Name: tg-ws-proxy
 Version: 1.12.0
 Release: alt1
@@ -17,6 +19,17 @@ Patch: %name-alt-disable-updates.patch
 BuildRequires(pre): rpm-build-pyproject
 BuildRequires: python3-module-hatchling
 BuildRequires: ImageMagick
+%if_with check
+BuildRequires: python3-module-pyperclip
+BuildRequires: python3-module-certifi
+BuildRequires: python3-module-httpx
+BuildRequires: python3-module-h2
+BuildRequires: python3-module-psutil
+BuildRequires: python3-module-cryptography
+BuildRequires: python3-module-Pillow
+BuildRequires: python3-module-customtkinter
+BuildRequires: python3-module-pystray
+%endif
 
 %description
 %summary.
@@ -37,6 +50,9 @@ touch %buildroot%python3_sitelibdir/utils/.externally_managed
 rm -f %buildroot%python3_sitelibdir/__pycache__/{windows,macos}.* 
 rm -f %buildroot%_bindir/%name-tray-{win,macos}
 rm -f %buildroot%python3_sitelibdir/{windows,macos}.py
+
+%check
+%pyproject_run_unittest
 
 %files
 %doc docs/README.md LICENSE
