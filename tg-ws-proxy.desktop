@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TG WS Proxy
+GenericName=Telegram WebSocket Proxy
+Comment=Local WebSocket proxy for Telegram Desktop
+Comment[ru]=Локальный WebSocket-прокси для Telegram Desktop
+Exec=tg-ws-proxy-tray-linux
+Icon=tg-ws-proxy
+Terminal=false
+Categories=Network;InstantMessaging;
+Keywords=telegram;proxy;websocket;mtproto;
+StartupNotify=false

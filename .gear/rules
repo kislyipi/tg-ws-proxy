@@ -1,0 +1,2 @@
+tar: v@version@:.
+copy: tg-ws-proxy.desktop
